@@ -40,6 +40,7 @@ vdm-auditors.github.io/
     ├── mandate.js          # Step 5 (existing clients) — CIPC beneficial ownership mandate + live preview
     ├── mandate-pdf.js      # Step 5 — mandate page rendering into the jsPDF document
     ├── trust.js            # New trusts — deed fields, step-3 check, PDF section
+    ├── formspree.js        # Posts only the entity name to Formspree after the PDF saves
     ├── upload.html         # Phone-side capture page (opened via QR code)
     ├── logo.png
     ├── CLAUDE.md

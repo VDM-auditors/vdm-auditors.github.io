@@ -2419,9 +2419,10 @@
     function radioVal(name) { const el = document.querySelector(`input[name="${name}"]:checked`); return el ? el.value : ''; }
     function taxVal(prefix) { const el = document.querySelector(`input[name="tax_${prefix}"]:checked`); return el ? el.value.toUpperCase() : 'NO'; }
 
-    /* Not called at present: it fed the Formspree copy of each submission, which
-       was removed (28 Sep 2026) so client data only leaves the browser in the PDF
-       the client emails. Kept for when a vetted send path is added. */
+    /* Not called at present: it fed the full Formspree copy of each submission,
+       removed (28 Sep 2026) so client data only leaves the browser in the PDF the
+       client emails. Formspree now gets the entity name alone (formspree.js).
+       Kept for when a vetted send path is added. */
     function collectAllFormData() {
       const data = {};
       data._subject = VDMMode.text('subject') + (val('ei_name') || VDMMode.text('fallbackName'));
@@ -2617,6 +2618,7 @@
 
       const entityName = val('ei_name') || 'client'; const safeName = entityName.replace(/[^a-zA-Z0-9_\- ]/g, '').trim();
       doc.save(`${VDMMode.text('filePrefix')}${safeName}_${today.replace(/\//g, '-')}.pdf`);
+      VDMFormspree.logEntityName();
       document.getElementById('successFilePrefix').textContent = VDMMode.text('filePrefix');
 
       document.getElementById('mainForm').style.display = 'none';
@@ -2969,6 +2971,7 @@
   <script src="mandate-pdf.js"></script>
   <script src="mandate.js"></script>
   <script src="trust.js"></script>
+  <script src="formspree.js"></script>
 </body>
 
 </html>

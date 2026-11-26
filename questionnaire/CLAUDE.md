@@ -47,6 +47,7 @@ questionnaire/
 ├── mandate.js      # Step 5 — CIPC beneficial ownership mandate: fields, live preview, signature
 ├── mandate-pdf.js  # Step 5 — draws the mandate page into the jsPDF document
 ├── trust.js        # New trusts only — step-3 fields + check, PDF section
+├── formspree.js    # After the PDF saves, posts the entity name (ei_name) alone to Formspree
 ├── upload.html     # Phone-side capture page opened by scanning the QR code
 ├── logo.png        # VDM Audit logo used in form header and generated PDF
 └── README.md       # User-facing documentation
@@ -201,6 +202,11 @@ mailto: link opens email client with PDF attached
 User confirms and sends manually
   (NO auto-send, NO server-side send)
 ```
+
+The one value that leaves the browser any other way: once the PDF is saved,
+`formspree.js` posts `{ entity_name }` (the `ei_name` field) to Formspree form
+`mnjwvwaj`, so VDM has a log of who submitted. NEVER add other fields to that
+payload — the full answers travel only in the PDF (POPIA).
 
 ### External CDNs / fonts
 
