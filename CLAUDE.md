@@ -35,7 +35,6 @@ vdm-auditors.github.io/
     ├── index.html          # The wizard (HTML+CSS+JS) — both modes
     ├── mode.js             # Opening choice: existing client vs new entity; ?mode= / ?type= links
     ├── ui.js / ui.css      # Line icons, opening skeleton, PDF loading overlay
-    ├── address-autocomplete.js  # HERE address lookup (Photon/OSM fallback) — autofills suburb/city/postal code
     ├── attachments.js      # Step 4 — uploads, QR/WebRTC phone capture, PDF embedding
     ├── mandate.js          # Step 5 (existing clients) — CIPC beneficial ownership mandate + live preview
     ├── mandate-pdf.js      # Step 5 — mandate page rendering into the jsPDF document
@@ -66,8 +65,6 @@ User picks New / Existing Client or Register a New Entity, fills the wizard
 | PeerJS 1.5.4 (questionnaire phone link) | `https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js` |
 | qrcodejs 1.0.0 | `https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js` |
 | pdf.js 3.11.174 | `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js` |
-| HERE Autosuggest (address autocomplete) | `https://autosuggest.search.hereapi.com/v1/autosuggest` — needs a referrer-restricted key |
-| Photon geocoder (autocomplete fallback) | `https://photon.komoot.io/api/` — no API key |
 | Live form | `https://vdm-auditors.github.io/questionnaire/` |
 
 ---

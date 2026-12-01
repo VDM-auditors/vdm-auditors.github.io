@@ -42,7 +42,6 @@ questionnaire/
 ├── index.html      # Wizard application: HTML + CSS + JS
 ├── mode.js         # Step 0 — existing client vs new entity; ?mode= / ?type= links
 ├── ui.js / ui.css  # Line icons (data-icon), step-0 skeleton, PDF busy overlay, card keyboard access
-├── address-autocomplete.js  # HERE lookup (Photon fallback) on every address field
 ├── attachments.js  # Step 4 — file uploads, phone (QR/WebRTC) capture, PDF embedding
 ├── mandate.js      # Step 5 — CIPC beneficial ownership mandate: fields, live preview, signature
 ├── mandate-pdf.js  # Step 5 — draws the mandate page into the jsPDF document
@@ -218,8 +217,6 @@ payload — the full answers travel only in the PDF (POPIA).
 | pdf.js 3.11.174 (lazy-loaded) | `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js` |
 | docx 8.5.0 | `https://unpkg.com/docx@8.5.0/build/index.umd.js` |
 | Google Fonts (DM Sans, DM Serif Display) | `https://fonts.googleapis.com` |
-| HERE Autosuggest (address autocomplete) | `https://autosuggest.search.hereapi.com/v1/autosuggest` — needs a referrer-restricted key |
-| Photon geocoder (autocomplete fallback) | `https://photon.komoot.io/api/` — no API key |
 
 ### Staff email recipients (dropdown in Step 4)
 
@@ -281,36 +278,12 @@ git push origin main
 
 ---
 
-## Address autocomplete (`address-autocomplete.js`)
+## Address fields — plain text, no lookup
 
-Every address field — `ei_physical`, `ei_registered`, `ei_postal`, `ei_postal_reg`
-and each person's `_postal` / `_residential` — gets a suggestion dropdown backed by
-the **HERE Autosuggest** geocoder, with Photon (OpenStreetMap) as a fallback. Picking
-a suggestion fills in the suburb, city and **postal code** the user would otherwise
-have to remember.
+Address fields are plain textareas: the PDF gets exactly what the client typed.
+A HERE/Photon autocomplete (`address-autocomplete.js`) was removed on 1 Dec 2026
+after clients reported incomplete addresses; it is in git history. Do not re-add a
+geocoder that rewrites the field.
 
-- **Needs a HERE API key.** Set `window.HERE_CONFIG = { apiKey: '...' }` *before* the
-  script tag (it is already stubbed in `index.html`). The key ships in client-side JS
-  because this is a static site, so restrict it in the HERE console to the Geocoding &
-  Search API and to the referrer `https://vdm-auditors.github.io/*`.
-- **Photon is the fallback.** With no key, or if HERE returns an error / runs out of
-  quota, it drops to the keyless `photon.komoot.io` instance so the form keeps working
-  — just with OSM's thinner ZA house-number coverage.
-- **Why not OSM:** Photon searches OpenStreetMap, whose ZA house numbers are patchy
-  outside a few metro suburbs. HERE carries a commercial ZA address set and flags
-  surveyed positions — `resultType: houseNumber` with `houseNumberType: PA` — which
-  the dropdown badges as **Verified** and ranks first.
-- **Geolocation bias.** On first focus of an address field the browser asks for the
-  user's position and passes it as HERE's `at=` anchor, so "Main" resolves to the Main
-  Road in their town. Denied or unavailable falls back to a country centroid.
-- **Field binding is by id suffix**, through one delegated `input` listener on
-  `document`. Dynamically rendered person blocks are picked up automatically; do not
-  add per-field wiring. Opt a field out with `data-no-autocomplete="true"`.
-- **South Africa first:** the first query is filtered to `in=countryCode:ZAF`, falling
-  back to an unfiltered search only when that returns nothing (foreign directors).
-- **Result is one comma-separated line**, never multi-line: the mandate page reads
-  only the first line of the residential address, so a wrapped address would silently
-  drop the suburb and postal code there.
-- OSM administrative names are cleaned before insertion — `Johannesburg Ward 124`
-  is dropped, `Emfuleni Local Municipality` becomes `Emfuleni`.
-- A failed request closes the dropdown silently; typing by hand always works.
+- `fieldFull()` in the PDF wraps long values over as many lines as needed and grows
+  its box. It used to print only the first wrapped line, which cut long addresses off.

@@ -78,7 +78,6 @@ Each entity type shows only the services relevant to it:
 - The PDF downloads to the client's device; they email it to their VDM contact
 
 ### Other Features
-- **Address autocomplete** — start typing a street address and pick a suggestion; the suburb, city and postal code fill in automatically (powered by HERE address data, falling back to OpenStreetMap; allow location access for more accurate nearby results; needs an internet connection)
 - **Step pill navigation** — click any completed step pill at the top to jump back to it
 - **Signature capture** — canvas-based signature pad per signatory, with clear button
 - **Marital status & spouse details** — toggle-based spouse section per person
